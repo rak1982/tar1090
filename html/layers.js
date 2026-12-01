@@ -381,43 +381,30 @@ function createBaseLayers() {
     if (loStore['mapboxKey'] != undefined)
         MapboxAPIKey = loStore['mapboxKey'];
 
+    // Remove the Mapbox maps that are no longer maintained and replace with the current mapping - Standard & Satelite //
+    
     if (MapboxAPIKey) {
         world.push(new ol.mapboxStyle.MapboxVectorLayer({
-            styleUrl: 'mapbox://styles/mapbox/streets-v10',
+            styleUrl: 'mapbox://styles/mapbox/standard',
             accessToken: MapboxAPIKey,
             properties: {
-                name: 'mapbox_streets',
-                title: 'Mapbox Streets',
+                name: 'mapbox_standard',
+                title: 'Mapbox Standard',
                 type: 'base',
             },
         }));
+    
+    if (MapboxAPIKey) {
         world.push(new ol.mapboxStyle.MapboxVectorLayer({
-            styleUrl: 'mapbox://styles/mapbox/light-v11',
+            styleUrl: 'mapbox://styles/mapbox/standard-satellite',
             accessToken: MapboxAPIKey,
             properties: {
-                name: 'mapbox_light',
-                title: 'Mapbox Light',
+                name: 'mapbox_satelite',
+                title: 'Mapbox Satelite',
                 type: 'base',
             },
         }));
-        world.push(new ol.mapboxStyle.MapboxVectorLayer({
-            styleUrl: 'mapbox://styles/mapbox/dark-v11',
-            accessToken: MapboxAPIKey,
-            properties: {
-                name: 'mapbox_dark',
-                title: 'Mapbox Dark',
-                type: 'base',
-            },
-        }));
-        world.push(new ol.mapboxStyle.MapboxVectorLayer({
-            styleUrl: 'mapbox://styles/mapbox/outdoors-v10',
-            accessToken: MapboxAPIKey,
-            properties: {
-                name: 'mapbox_outdoors',
-                title: 'Mapbox Outdoors',
-                type: 'base',
-            },
-        }));
+
     }
 
     if (1) {
